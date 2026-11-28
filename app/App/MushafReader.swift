@@ -18,6 +18,7 @@ struct MushafReader: View {
     @State private var page = 1
     @State private var marks = MushafMarks.load()
     @State private var showMarks = false
+    @State private var showIndex = false
     @State private var layer = QuranLayer.mushaf
     /// Blurs the page while listening, to recite from memory (site: «إخفاء الآيات»).
     @State private var hideText = false
@@ -71,6 +72,7 @@ struct MushafReader: View {
         // Where you are in the juz, and a bookmark for this page (same as Android).
         .safeAreaInset(edge: .bottom) { juzBar }
         .sheet(isPresented: $showMarks) { marksSheet }
+        .sheet(isPresented: $showIndex) { MushafIndexSheet(current: page) { p in showIndex = false; page = p }.presentationDetents([.medium, .large]) }
         .background(MushafStyle.backdrop.ignoresSafeArea())
         .id(mushafTheme)   // the page colours are read from the chosen theme
         // Reading the mushaf keeps the screen awake, like the leading mushaf apps.
@@ -86,6 +88,9 @@ struct MushafReader: View {
                     Text(subtitle).font(.ui(.caption2)).foregroundStyle(.secondary)
                 }
                 .accessibilityElement(children: .combine)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { showIndex = true } label: { Image(systemName: "book.pages") }.accessibilityLabel("فهرس المصحف")
             }
             ToolbarItem(placement: .topBarTrailing) { MushafThemeMenu() }
             ToolbarItem(placement: .topBarTrailing) {
