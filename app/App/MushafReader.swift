@@ -108,6 +108,7 @@ struct MushafReader: View {
             }
         }
         .onAppear {
+            ReadingClock.record()   // a sitting counts even if the page is never turned
             player.folder = folder
             player.ayahCount = { lib.surah($0)?.ayahCount ?? 0 }
             player.stopAt = nil
