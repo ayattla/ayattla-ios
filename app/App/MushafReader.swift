@@ -22,6 +22,8 @@ struct MushafReader: View {
     @State private var layer = QuranLayer.mushaf
     /// Blurs the page while listening, to recite from memory (site: «إخفاء الآيات»).
     @State private var hideText = false
+    /// Ayat revealed one by one in the memorization test (same as Android).
+    @State private var revealed: Set<RecitationPlayer.Position> = []
     @State private var selected: RecitationPlayer.Position?
     /// Reuses the recitation already playing (from the mini player) so its controls show here.
     @State private var player = (AudioCenter.shared.active as? RecitationPlayer) ?? RecitationPlayer()
@@ -60,6 +62,7 @@ struct MushafReader: View {
                 }
             }
             .environment(\.openURL, OpenURLAction { url in
+                if url.scheme == "reveal", let p = Self.position(URL(string: "ayah:" + url.absoluteString.dropFirst("reveal:".count))!) { revealed.insert(p); return .handled }
                 if let p = Self.position(url) { selected = p; return .handled }
                 return .systemAction
             })
@@ -117,7 +120,8 @@ struct MushafReader: View {
         }
         // Playback carries on after leaving the mushaf; the mini player takes over.
         .onDisappear { AudioCenter.shared.fullPlayerShown = false }
-        .onChange(of: page) { _, p in lastPage = p; ReadingClock.record() }
+        .onChange(of: page) { _, p in lastPage = p; revealed = []; ReadingClock.record() }
+        .onChange(of: hideText) { _, _ in revealed = [] }
         // A page that stays on screen two seconds counts as read for «رحلتي مع القرآن».
         .task(id: page) {
             try? await Task.sleep(nanoseconds: 2_000_000_000)
@@ -150,18 +154,16 @@ struct MushafReader: View {
         Group {
             if layer == .mushaf {
                 MushafPage(number: n, scale: FontScale(rawValue: fontScale)?.factor ?? 1,
-                           highlighted: player.current ?? focus)
-                    .blur(radius: hideText ? 9 : 0)
-                    .overlay {
+                           highlighted: player.current ?? focus, revealed: hideText ? revealed : nil)
+                    .overlay(alignment: .bottom) {
                         if hideText {
-                            Button { hideText = false } label: {
-                                Label("الآيات مخفية لاختبار الحفظ، اضغط للإظهار", systemImage: "eye")
-                                    .font(.ui(.footnote, .medium)).foregroundStyle(Brand.primaryInk)
-                                    .padding(.horizontal, 14).frame(minHeight: Brand.minTap)
-                                    .background(Brand.surface, in: Capsule())
-                                    .overlay(Capsule().stroke(Brand.line, lineWidth: 1))
-                            }
-                            .buttonStyle(.plain)
+                            let total = ContentLibrary.shared.page(n).count
+                            Text(revealed.count >= total ? "أحسنت، ظهرت كل آيات الصفحة" : "اقرأ من حفظك ثم اضغط على رقم الآية لتظهر (\(Num.int(revealed.count)) من \(Num.int(total)))")
+                                .font(.ui(.footnote, .medium)).foregroundStyle(Brand.primaryInk)
+                                .padding(.horizontal, 14).frame(minHeight: Brand.minTap)
+                                .background(Brand.surface, in: Capsule())
+                                .overlay(Capsule().stroke(Brand.line, lineWidth: 1))
+                                .padding(.bottom, 12).allowsHitTesting(false)
                         }
                     }
             } else {
@@ -268,6 +270,8 @@ struct MushafPage: View {
     let number: Int
     let scale: Double
     let highlighted: RecitationPlayer.Position?
+    /// Memorization test: nil shows every ayah; otherwise only these are shown, the rest are hidden.
+    var revealed: Set<RecitationPlayer.Position>? = nil
     private let lib = ContentLibrary.shared
 
     var body: some View {
@@ -345,9 +349,21 @@ struct MushafPage: View {
     private func attributed(_ run: [Ayah]) -> AttributedString {
         var out = AttributedString()
         for a in run {
+            let pos = RecitationPlayer.Position(surah: a.surah, ayah: a.ayah)
+            if let revealed, !revealed.contains(pos) {
+                // Hidden: a tinted block the same size as the ayah; its number stays visible.
+                var text = AttributedString(a.textUthmani)
+                text.foregroundColor = .clear
+                text.backgroundColor = Color(light: 0xEFE6CF, dark: 0x26352C)
+                // Links take the tint colour in SwiftUI, so the tap target is the ayah number, not the hidden text.
+                var mark = AttributedString(" " + QuranText.marker(a.ayah) + " ")
+                mark.link = URL(string: "reveal:\(a.surah):\(a.ayah)")
+                out += text + mark
+                continue
+            }
             var part = AttributedString(a.textUthmani + " " + QuranText.marker(a.ayah) + " ")
             part.link = URL(string: "ayah:\(a.surah):\(a.ayah)")
-            if highlighted == .init(surah: a.surah, ayah: a.ayah) {
+            if highlighted == pos {
                 part.backgroundColor = Color(light: 0xF6E7B0, dark: 0x2F4A38)
             }
             out += part
