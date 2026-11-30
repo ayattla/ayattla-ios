@@ -36,7 +36,7 @@ CAPS = {
 
 def splash(src):
     st = ImageStat.Stat(Image.open(src).convert('L').resize((200, 400)))
-    return st.mean[0] < 90 and st.stddev[0] < 45
+    return st.stddev[0] < 22 or (st.mean[0] < 90 and st.stddev[0] < 45)
 
 
 def font(w, s):
