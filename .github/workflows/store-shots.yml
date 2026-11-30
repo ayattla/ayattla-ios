@@ -43,11 +43,11 @@ jobs:
 
           prep "$IPHONE"
           for s in home reader-playing card clip azkar-session khatma prayer tools; do
-            case "$s" in clip|card) w=15;; *) w=8;; esac; snap "$IPHONE" "iphone-$s" $w -screen "$s"; done
+            case "$s" in clip|card|reader-playing|azkar-session|tools) w=30;; *) w=10;; esac; snap "$IPHONE" "iphone-$s" $w -screen "$s"; done
           xcrun simctl shutdown "$IPHONE"
           prep "$IPAD"
           for s in home reader-playing card azkar-session tools; do
-            case "$s" in card) w=15;; *) w=9;; esac; snap "$IPAD" "ipad-$s" $w -screen "$s"; done
+            case "$s" in card|reader-playing|tools) w=30;; *) w=12;; esac; snap "$IPAD" "ipad-$s" $w -screen "$s"; done
       - name: Publish raw shots to the store-raw branch
         run: |
           cd store-raw
