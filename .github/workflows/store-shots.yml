@@ -1,0 +1,52 @@
+name: Store screenshots
+on: workflow_dispatch
+jobs:
+  shots:
+    runs-on: macos-15-intel
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the content pack
+        id: pack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh run list -R "${{ github.repository }}" --workflow "iOS CI" --branch main --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          echo "run=$id" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: content-pack
+          path: app/Content
+          run-id: ${{ steps.pack.outputs.run }}
+          github-token: ${{ github.token }}
+      - name: Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - name: Build for simulator
+        working-directory: app
+        run: |
+          brew install xcodegen && xcodegen generate
+          xcodebuild -project AyatTutla.xcodeproj -scheme AyatTutla -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -3
+      - name: Capture
+        run: |
+          APP=$(find app/build/Build/Products -name "AyatTutla.app" -path "*iphonesimulator*" | head -1); BUNDLE=com.ayattla.AyatTutla
+          pick() { python3 tools/pick_store_sim.py "$@"; }
+          IPHONE=$(pick "iPhone 17 Pro Max" "iPhone 16 Pro Max" "Pro Max"); IPAD=$(pick "iPad Pro 13" "13-inch")
+          xcrun simctl list devices available | grep -E "$IPHONE|$IPAD"
+          prep() { xcrun simctl boot "$1" 2>/dev/null; xcrun simctl bootstatus "$1" -b >/dev/null; xcrun simctl ui "$1" appearance light
+            xcrun simctl status_bar "$1" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+            xcrun simctl install "$1" "$APP"; xcrun simctl privacy "$1" grant all "$BUNDLE" || true; xcrun simctl location "$1" set 24.7136,46.6753 || true; }
+          snap() { dev=$1 out=$2 wait=$3; shift 3; xcrun simctl launch --terminate-running-process "$dev" "$BUNDLE" "$@" >/dev/null; sleep "$wait"; xcrun simctl io "$dev" screenshot "store-raw/$out.png" >/dev/null; echo "shot $out"; }
+          mkdir -p store-raw
+
+          prep "$IPHONE"
+          for s in home reader-playing card clip azkar-session khatma prayer tools; do
+            case "$s" in clip|card) w=15;; *) w=8;; esac; snap "$IPHONE" "iphone-$s" $w -screen "$s"; done
+          xcrun simctl shutdown "$IPHONE"
+          prep "$IPAD"
+          for s in home reader-playing card azkar-session tools; do
+            case "$s" in card) w=15;; *) w=9;; esac; snap "$IPAD" "ipad-$s" $w -screen "$s"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-raw
+          path: store-raw/
