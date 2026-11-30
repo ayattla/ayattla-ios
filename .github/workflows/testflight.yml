@@ -93,9 +93,9 @@ jobs:
           ISSUER: ${{ secrets.ASC_ISSUER_ID }}
         run: |
           set -o pipefail
-                    plutil -replace teamID -string "$TEAM" ExportOptions.plist
+          plutil -replace teamID -string "$TEAM" ExportOptions.plist
           /usr/libexec/PlistBuddy -c "Add :ApplicationProperties:Team string $TEAM" build/AyatTutla.xcarchive/Info.plist || true
-xcodebuild -exportArchive -archivePath build/AyatTutla.xcarchive \
+          xcodebuild -exportArchive -archivePath build/AyatTutla.xcarchive \
             -exportOptionsPlist ExportOptions.plist -exportPath build/export \
             -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" \
             -authenticationKeyID "$KEY" -authenticationKeyIssuerID "$ISSUER" | tail -40
