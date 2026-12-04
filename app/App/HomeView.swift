@@ -57,7 +57,10 @@ struct HomeView: View {
         ScrollView {
             VStack(spacing: Brand.Space.xxl) {
                 if statsNotice { StatsNoticeCard { statsNotice = false } }
-                ForEach(HomeLayoutStore.smart(layoutRaw), id: \.id) { item in
+                let items = HomeLayoutStore.smart(layoutRaw)
+                ForEach(Array(items.enumerated()), id: \.element.id) { i, item in
+                    // A chapter heading opens each run of related sections.
+                    if let c = HomeChapter.of(item.id), i == 0 || HomeChapter.of(items[i - 1].id) != c { ChapterHeading(chapter: c) }
                     section(item.id)
                 }
                 footer

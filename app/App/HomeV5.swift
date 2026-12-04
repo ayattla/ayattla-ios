@@ -41,8 +41,50 @@ extension HomeSectionID {
     /// and the full grid repeats «الوصول السريع».
     /// Home 6: every section in a studied order (same as Android) — the day, shortcuts, the Quran,
     /// remembrance, learning, then making content and every tool. Only true repeats start hidden.
-    static let defaultOrder: [HomeSectionID] = [.prayer, .daily, .tracker, .forYou, .today, .journey, .wird, .ayah, .dhikr, .name, .dua, .quiz, .create, .gallery, .presets, .recent, .tools]
+    // Grouped by chapter (same as Android): worship, with the Quran, the day's provision, create and share.
+    static let defaultOrder: [HomeSectionID] = [.prayer, .daily, .forYou, .dhikr, .tracker, .today, .journey, .wird, .ayah, .dua, .name, .quiz, .create, .gallery, .presets, .recent, .tools]
     static var hiddenByDefault: Set<HomeSectionID> { [.head, .services] }
+}
+
+/// The home reads as chapters: each groups related sections under one designed heading.
+enum HomeChapter: CaseIterable {
+    case worship, quran, discover, create
+
+    var title: String { switch self { case .worship: "عبادتي اليوم"; case .quran: "مع القرآن"; case .discover: "زاد اليوم"; case .create: "اصنع وشارك" } }
+    var hint: String { switch self { case .worship: "صلاتك وأذكارك وتسبيحك"; case .quran: "اقرأ واستمع وتابع وردك"; case .discover: "اسم ومسابقة كل يوم"; case .create: "بطاقات ومقاطع جاهزة للنشر" } }
+    var symbol: String { switch self { case .worship: "checkmark.circle"; case .quran: "book"; case .discover: "sparkles"; case .create: "bolt" } }
+    var tone: Color { switch self { case .worship: Brand.primaryInk; case .quran: Brand.teal; case .discover: Brand.goldInk; case .create: Brand.accent } }
+
+    static func of(_ s: HomeSectionID) -> HomeChapter? {
+        switch s {
+        case .tracker, .dhikr: .worship
+        case .today, .journey, .wird, .ayah, .dua: .quran
+        case .name, .quiz: .discover
+        case .create, .gallery, .presets, .recent: .create
+        default: nil
+        }
+    }
+    static func of(title: String) -> HomeChapter? { HomeSectionID.allCases.first { $0.title == title }.flatMap(of) }
+}
+
+/// The designed heading of a home chapter: a gradient icon badge, the title, a hint and a fading rule.
+struct ChapterHeading: View {
+    let chapter: HomeChapter
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: chapter.symbol).font(.system(size: 20, weight: .semibold)).foregroundStyle(.white)
+                .frame(width: 44, height: 44)
+                .background(LinearGradient(colors: [chapter.tone, chapter.tone.opacity(0.72)], startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(chapter.title).font(.ui(.title3, .heavy)).foregroundStyle(Brand.ink).lineLimit(1)
+                Text(chapter.hint).font(.ui(.footnote)).foregroundStyle(Brand.muted).lineLimit(1)
+            }
+            .accessibilityElement(children: .combine).accessibilityAddTraits(.isHeader)
+            Capsule().fill(LinearGradient(colors: [chapter.tone.opacity(0.35), .clear], startPoint: .leading, endPoint: .trailing)).frame(height: 2)
+        }
+        .padding(.top, 6).padding(.horizontal, 4)
+    }
 }
 
 enum HomeLayoutStore {
@@ -75,10 +117,12 @@ enum HomeLayoutStore {
     static func smart(_ raw: String, hour: Int = Calendar.current.component(.hour, from: Date())) -> [HomeLayoutItem] {
         let shown = decode(raw).filter(\.shown)
         guard raw.isEmpty else { return shown }
-        let lift: HomeSectionID = (4...11).contains(hour) || (15...20).contains(hour) ? .dhikr : .today
-        guard let item = shown.first(where: { $0.id == lift }), let d = shown.firstIndex(where: { $0.id == .daily }) else { return shown }
-        var rest = shown.filter { $0.id != lift }
-        rest.insert(item, at: min(d + 1, rest.count))
+        // Morning and evening the worship chapter leads (the default); at midday and night the Quran chapter does.
+        if (4...11).contains(hour) || (15...20).contains(hour) { return shown }
+        let quran = shown.filter { HomeChapter.of($0.id) == .quran }
+        var rest = shown.filter { HomeChapter.of($0.id) != .quran }
+        guard !quran.isEmpty, let i = rest.firstIndex(where: { HomeChapter.of($0.id) == .worship }) else { return shown }
+        rest.insert(contentsOf: quran, at: i)
         return rest
     }
     static func encode(_ l: [HomeLayoutItem]) -> String { l.map { "\($0.id.rawValue):\($0.shown ? 1 : 0)" }.joined(separator: ",") }
@@ -285,11 +329,13 @@ struct HomeHead<Action: View>: View {
         self.title = title; self.subtitle = subtitle; self.symbol = symbol; self.action = action()
     }
     var body: some View {
+        // The icon chip takes its chapter's colour.
+        let tone = HomeChapter.of(title: title)?.tone
         HStack(spacing: 12) {
             if let symbol {
-                Image(systemName: symbol).font(.system(size: 18, weight: .semibold)).foregroundStyle(Brand.primaryInk)
-                    .frame(width: 38, height: 38)
-                    .background(Brand.tint, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                Image(systemName: symbol).font(.system(size: 18, weight: .semibold)).foregroundStyle(tone ?? Brand.primaryInk)
+                    .frame(width: 40, height: 40)
+                    .background(tone?.opacity(0.14) ?? Brand.tint, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 1) {
