@@ -112,7 +112,7 @@ Group {
         .overlay {
             if failed && items.isEmpty && !net.isOnline {
                 OfflineNotice(title: "لا توجد أحاديث محفوظة بعد",
-                              message: "جهّز التطبيق مرة واحدة عند الاتصال، فتتصفح الأحاديث وتبحث فيها بدون إنترنت.",
+                              message: "جهز التطبيق مرة واحدة عند الاتصال، فتتصفح الأحاديث وتبحث فيها بدون إنترنت.",
                               action: "طريقة التجهيز")
                     .padding(16)
             } else if failed && items.isEmpty {

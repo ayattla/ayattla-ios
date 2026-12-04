@@ -72,7 +72,7 @@ struct TasmeeView: View {
                 HStack {
                     Text("سورة \(lib.surah(surah)?.shortName ?? "") · \(Num.int(from))–\(Num.int(to))")
                     Spacer()
-                    Button(hidden ? "اعرض الآيات" : "أخفِ الآيات") { hidden.toggle() }.font(.ui(.footnote, .semibold))
+                    Button(hidden ? "اعرض الآيات" : "أخف الآيات") { hidden.toggle() }.font(.ui(.footnote, .semibold))
                 }
             }
 
@@ -88,7 +88,7 @@ struct TasmeeView: View {
                                 .font(.custom(ContentLibrary.mushafFont, size: 20))
                         }
                     }
-                    Button("سمّع مرة أخرى") { restart() }.frame(maxWidth: .infinity, minHeight: Brand.minTap)
+                    Button("سمع مرة أخرى") { restart() }.frame(maxWidth: .infinity, minHeight: Brand.minTap)
                     NavigationLink { MushafReader(startPage: ayat.first?.page ?? 1) } label: { Text("افتح في المصحف").frame(maxWidth: .infinity) }
                 }
             } else {
@@ -214,7 +214,7 @@ struct VoiceSearchView: View {
             }
             if let hits {
                 if hits.isEmpty {
-                    Section { Text("لم أجد آية بهذه الكلمات. جرّب أن تقرأ كلمات أكثر بوضوح، أو ابحث بالكتابة.").font(.ui(.subheadline)) }
+                    Section { Text("لم أجد آية بهذه الكلمات. جرب أن تقرأ كلمات أكثر بوضوح، أو ابحث بالكتابة.").font(.ui(.subheadline)) }
                 } else {
                     Section(hits.count == 1 ? "وجدت آية واحدة" : "أقرب الآيات") {
                         ForEach(hits) { h in

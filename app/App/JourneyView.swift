@@ -102,13 +102,13 @@ struct JourneyView: View {
 
                 SectionHeader("التذكير وشاشة القفل")
                 card {
-                    Toggle(isOn: $remind) { setting("ذكّرني إن لم أكمل هدفي", "الساعة 9 مساء، ولا يصلك إن أكملت هدفك") }
+                    Toggle(isOn: $remind) { setting("ذكرني إن لم أكمل هدفي", "الساعة 9 مساء، ولا يصلك إن أكملت هدفك") }
                         .tint(Brand.primary)
                         .onChange(of: remind) { _, on in
                             if on { UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in JourneyReminder.reschedule() } }
                             else { JourneyReminder.reschedule() }
                         }
-                    Toggle(isOn: $live) { setting("الصلاة القادمة على شاشة القفل", "عدّ تنازلي في شاشة القفل والجزيرة التفاعلية، يتجدد عند فتح التطبيق") }
+                    Toggle(isOn: $live) { setting("الصلاة القادمة على شاشة القفل", "عد تنازلي في شاشة القفل والجزيرة التفاعلية، يتجدد عند فتح التطبيق") }
                         .tint(Brand.primary)
                         .onChange(of: live) { _, on in PrayerLive.setEnabled(on) }
                 }

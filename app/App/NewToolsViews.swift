@@ -74,7 +74,7 @@ struct KaffarahView: View {
                     .multilineTextAlignment(.center).frame(maxWidth: .infinity)
                 }
             }
-            Section { Text("تقدير أولي للمساعدة، والحالات الخاصة يُسأل عنها أهل العلم.").font(.ui(.caption)).foregroundStyle(Brand.muted) }
+            Section { Text("تقدير أولي للمساعدة، والحالات الخاصة يسأل عنها أهل العلم.").font(.ui(.caption)).foregroundStyle(Brand.muted) }
         }
         .brandScreen()
         .navigationTitle("حاسبة الكفارات")
@@ -120,9 +120,9 @@ struct CryptoZakatView: View {
             }
             Section {
                 if rows.count < 10 { Button("أضف عملة") { rows.append(Row()) } }
-                TextField("ديون حالّة عليك (اختياري)", text: $debts).keyboardType(.decimalPad)
+                TextField("ديون حالة عليك (اختياري)", text: $debts).keyboardType(.decimalPad)
             } footer: {
-                Text("تُحسب العملات الرقمية المملوكة للتجارة أو الادخار بقيمتها يوم وجوب الزكاة بعد حولان الحول، وفيها ربع العشر (2.5٪). تقدير أولي، والحالات الخاصة يُسأل عنها أهل العلم.")
+                Text("تحسب العملات الرقمية المملوكة للتجارة أو الادخار بقيمتها يوم وجوب الزكاة بعد حولان الحول، وفيها ربع العشر (2.5٪). تقدير أولي، والحالات الخاصة يسأل عنها أهل العلم.")
             }
         }
         .brandScreen()

@@ -48,7 +48,7 @@ enum OfflineLevel: CaseIterable {
     var hint: String {
         switch self {
         case .full: "كل ما في هذه الأداة محفوظ في التطبيق"
-        case .saved: "يعمل بدون إنترنت بما حمّلته أو فتحته من قبل"
+        case .saved: "يعمل بدون إنترنت بما حملته أو فتحته من قبل"
         case .online: "هذه الأداة تحتاج اتصالا بالإنترنت"
         }
     }
@@ -158,7 +158,7 @@ final class OfflinePrep {
             if let first = try? await SiteAPI.hadith(cat: "", page: 1, query: "") {
                 let pages = first.cats.flatMap { c in (1...max((c.count + 11) / 12, 1)).map { (c.name, $0) } }
                 for (i, (cat, p)) in pages.enumerated() {
-                    if Task.isCancelled { self.lastResult = "أوقفت التجهيز. ما حُفظ يبقى على جهازك."; return }
+                    if Task.isCancelled { self.lastResult = "أوقفت التجهيز. ما حفظ يبقى على جهازك."; return }
                     self.progress = Double(i) / Double(max(pages.count, 1)) / 3
                     if (try? await SiteAPI.hadith(cat: cat, page: p, query: "", preferNetwork: false)) == nil { failures += 1 }
                     if i % 10 == 0 { self.version += 1 }
@@ -167,7 +167,7 @@ final class OfflinePrep {
             // 2. Tajweed and word meanings.
             self.stage = "التجويد ومعاني الكلمات"
             for (i, s) in surahs.enumerated() {
-                if Task.isCancelled { self.lastResult = "أوقفت التجهيز. ما حُفظ يبقى على جهازك."; return }
+                if Task.isCancelled { self.lastResult = "أوقفت التجهيز. ما حفظ يبقى على جهازك."; return }
                 self.progress = 1.0 / 3 + Double(i) / Double(surahs.count) / 3
                 if (try? await QF.tajweed(chapter: s)) == nil { failures += 1 }
                 if (try? await QF.words(chapter: s, lang: "en")) == nil { failures += 1 }
@@ -177,7 +177,7 @@ final class OfflinePrep {
             self.stage = "الخلفيات المختارة"
             let cats = ["mosques", "nature", "night", "sky", "sea"]
             for (i, c) in cats.enumerated() {
-                if Task.isCancelled { self.lastResult = "أوقفت التجهيز. ما حُفظ يبقى على جهازك."; return }
+                if Task.isCancelled { self.lastResult = "أوقفت التجهيز. ما حفظ يبقى على جهازك."; return }
                 self.progress = 2.0 / 3 + Double(i) / Double(cats.count) / 3
                 let items = ((try? await MediaLibrary.search(.image, category: c)) ?? []).filter(\.curated).prefix(10)
                 for it in items { if (try? await MediaLibrary.image(it)) == nil { failures += 1 } }
@@ -200,7 +200,7 @@ final class OfflinePrep {
             defer { self.running = false; self.stage = ""; self.version += 1 }
             var failures = 0
             for (i, id) in surahs.enumerated() {
-                if Task.isCancelled { self.lastResult = "أوقفت التحميل. ما حُمّل يبقى على جهازك."; return }
+                if Task.isCancelled { self.lastResult = "أوقفت التحميل. ما حمل يبقى على جهازك."; return }
                 let count = lib.surah(id)?.ayahCount ?? 0
                 self.stage = "تلاوة \(label) · سورة \(lib.surah(id)?.shortName ?? "")"
                 self.progress = Double(i) / Double(surahs.count)
@@ -208,8 +208,8 @@ final class OfflinePrep {
                 if !RecitationDownloads.shared.isDownloaded(folder: folder, surah: id, ayahCount: count) { failures += 1 }
             }
             self.progress = 1
-            self.lastResult = failures == 0 ? "حُمّلت تلاوة \(label) بصوت \(reciterName). تسمعها الآن بدون إنترنت."
-                : "حُمّلت أغلب السور. أعد المحاولة عند اتصال أفضل لإكمال \(Num.int(failures)) سورة."
+            self.lastResult = failures == 0 ? "حملت تلاوة \(label) بصوت \(reciterName). تسمعها الآن بدون إنترنت."
+                : "حملت أغلب السور. أعد المحاولة عند اتصال أفضل لإكمال \(Num.int(failures)) سورة."
         }
     }
 
