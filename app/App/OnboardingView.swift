@@ -125,7 +125,8 @@ struct OnboardingView: View {
             VStack(spacing: 0) {
                 ZStack {
                     Brand.gradient
-                    IslamicPattern(color: Brand.accent.opacity(0.12))
+                    // No geometric/star pattern (brand rule): a soft light from the top corner instead.
+                    RadialGradient(colors: [Brand.teal.opacity(0.30), .clear], center: .topTrailing, startRadius: 0, endRadius: 360)
                     RadialGradient(colors: [Brand.green.opacity(0.35), .clear], center: UnitPoint(x: 0.5, y: 0.6), startRadius: 0, endRadius: 260)
                     medallion { Image("LogoFull").resizable().scaledToFit().padding(26).environment(\.colorScheme, .light) }
                         .padding(.top, geo.safeAreaInsets.top)
