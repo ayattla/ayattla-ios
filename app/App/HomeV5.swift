@@ -669,7 +669,7 @@ struct HomeQuickDhikr: View {
                         .background(LinearGradient(colors: [Color(hex: 0x2E9145), Color(hex: 0x102D27)], startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("سبّح: \(current)، العدد \(count)")
+                .accessibilityLabel("سبح: \(current)، العدد \(count)")
                 VStack(alignment: .leading, spacing: 8) {
                     Text(current).font(.ui(.title3, .semibold)).foregroundStyle(Brand.ink).lineLimit(1)
                     ProgressView(value: Double(count % 33), total: 33).tint(Brand.accent)

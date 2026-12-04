@@ -154,7 +154,7 @@ Group {
             Section {
                 if failed && !Net.isOnline {
                     OfflineNotice(title: "هذه السورة غير محفوظة على جهازك",
-                                  message: "السور التي فتحتها من قبل تعمل بدون إنترنت. جهّز جزء عم والسور المشهورة مرة واحدة عند الاتصال.",
+                                  message: "السور التي فتحتها من قبل تعمل بدون إنترنت. جهز جزء عم والسور المشهورة مرة واحدة عند الاتصال.",
                                   action: "طريقة التجهيز")
                         .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
                 } else if failed {

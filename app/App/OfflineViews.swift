@@ -142,7 +142,7 @@ struct OfflineCenterView: View {
                         .background(Brand.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
 
-                SectionHeader("جهّز التطبيق", subtitle: "يحفظ على جهازك ما تحتاجه الأدوات")
+                SectionHeader("جهز التطبيق", subtitle: "يحفظ على جهازك ما تحتاجه الأدوات")
                 card {
                     row("الأحاديث الصحيحة والحسنة", status.hadith > 0 ? "\(Num.int(status.hadith)) حديثا محفوظا للتصفح والبحث والتحقق" : "لم تحفظ بعد")
                     row("التجويد ومعاني الكلمات", status.tajweed > 0 ? "\(Num.int(status.tajweed)) سورة بالتجويد و\(Num.int(status.words)) بمعاني الكلمات" : "جزء عم والسور المشهورة")
@@ -153,7 +153,7 @@ struct OfflineCenterView: View {
                         Button("إيقاف", role: .cancel) { prep.cancel() }.font(.ui(.subheadline))
                     } else {
                         Button { prep.start() } label: {
-                            Label(status.hadith > 0 ? "تحديث الملفات المحفوظة" : "جهّز التطبيق للعمل بدون إنترنت", systemImage: "arrow.down.circle.fill")
+                            Label(status.hadith > 0 ? "تحديث الملفات المحفوظة" : "جهز التطبيق للعمل بدون إنترنت", systemImage: "arrow.down.circle.fill")
                                 .font(.ui(.headline)).frame(maxWidth: .infinity, minHeight: 48)
                         }
                         .buttonStyle(.borderedProminent).tint(Brand.primary).disabled(!net.isOnline)
@@ -164,11 +164,11 @@ struct OfflineCenterView: View {
 
                 SectionHeader("التلاوات بدون إنترنت", subtitle: "ما تستمع إليه يحفظ تلقائيا")
                 card {
-                    row("السور المحمّلة", "\(bytes(status.recitations)) على جهازك")
+                    row("السور المحملة", "\(bytes(status.recitations)) على جهازك")
                     row("ما استمعت إليه", "\(bytes(status.heard)) يعاد تشغيله بدون إنترنت")
                     if let folder {
                         Button { prep.downloadRecitations(folder: folder, reciterName: reciterName) } label: {
-                            Text("حمّل جزء عم بصوت \(reciterName) (نحو \(Num.int(OfflinePrep.estimateMB(juz))) م.ب)")
+                            Text("حمل جزء عم بصوت \(reciterName) (نحو \(Num.int(OfflinePrep.estimateMB(juz))) م.ب)")
                                 .font(.ui(.subheadline, .semibold)).frame(maxWidth: .infinity, minHeight: 46)
                         }
                         .buttonStyle(.borderedProminent).tint(Brand.goldInk).disabled(!net.isOnline || prep.running)
@@ -207,7 +207,7 @@ struct OfflineCenterView: View {
                         Label("حذف الملفات المحفوظة", systemImage: "trash").font(.ui(.subheadline)).frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .disabled(prep.running)
-                    Text("لا يحذف السور المحمّلة ولا محفوظاتك وإعداداتك.").font(.ui(.footnote)).foregroundStyle(Brand.muted)
+                    Text("لا يحذف السور المحملة ولا محفوظاتك وإعداداتك.").font(.ui(.footnote)).foregroundStyle(Brand.muted)
                 }
             }
             .multilineTextAlignment(.center)
@@ -229,7 +229,7 @@ struct OfflineCenterView: View {
                 .font(.system(size: 28, weight: .semibold)).foregroundStyle(Color(red: 0.91, green: 0.77, blue: 0.42))
                 .frame(width: 58, height: 58).background(.white.opacity(0.14), in: Circle())
             Text(net.isOnline ? "أنت متصل بالإنترنت" : "أنت بدون إنترنت الآن").font(.ui(.title3, .bold)).foregroundStyle(.white)
-            Text(net.isOnline ? "جهّز التطبيق الآن ليعمل كاملا عند انقطاع الاتصال." : "القرآن والأذكار والمواقيت والقبلة والأدوات اليومية تعمل كما هي.")
+            Text(net.isOnline ? "جهز التطبيق الآن ليعمل كاملا عند انقطاع الاتصال." : "القرآن والأذكار والمواقيت والقبلة والأدوات اليومية تعمل كما هي.")
                 .font(.ui(.subheadline)).foregroundStyle(.white.opacity(0.85))
         }
         .frame(maxWidth: .infinity).padding(20)

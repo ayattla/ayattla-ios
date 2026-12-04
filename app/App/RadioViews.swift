@@ -113,7 +113,7 @@ Group {
         .overlay {
             if failed && radios.isEmpty && !Net.isOnline {
                 OfflineNotice(title: "الإذاعات بث مباشر يحتاج إنترنت",
-                              message: "تعمل تلقائيا عند عودة الاتصال. تقدر الآن تستمع للسور المحمّلة وما استمعت إليه من قبل.",
+                              message: "تعمل تلقائيا عند عودة الاتصال. تقدر الآن تستمع للسور المحملة وما استمعت إليه من قبل.",
                               action: "التلاوات المحفوظة")
                     .padding(16)
             } else if failed && radios.isEmpty {

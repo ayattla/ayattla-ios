@@ -112,7 +112,7 @@ enum Reminders {
         let snooze = NotifyConfig.load(d).snooze
         center.setNotificationCategories([UNNotificationCategory(
             identifier: category,
-            actions: [UNNotificationAction(identifier: "snooze", title: "أجّل \(Num.int(snooze)) دقائق")],
+            actions: [UNNotificationAction(identifier: "snooze", title: "أجل \(Num.int(snooze)) دقائق")],
             intentIdentifiers: [])])
         for item in upcoming(defaults: d) { try? await add(item, at: item.date) }
     }

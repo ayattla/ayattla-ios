@@ -41,7 +41,7 @@ struct NotificationCenterView: View {
                 if config.khatma || config.hifz {
                     toggle("وقت قراءتي المعتاد", ReadingClock.reminderMinute.map { "قبل وقت قراءتك بربع ساعة · \(clock($0))" } ?? "يتعلمه التطبيق بعد 3 جلسات قراءة", \.wirdSmart)
                 }
-                toggle("ورد الختمة", "\(clock(config.khatmaAt)) · عند وجود خطة ختمة ولم تُتم ورد اليوم", \.khatma)
+                toggle("ورد الختمة", "\(clock(config.khatmaAt)) · عند وجود خطة ختمة ولم تتم ورد اليوم", \.khatma)
                 if config.khatma { time("الوقت", \.khatmaAt) }
                 toggle("الحفظ والمراجعة", "\(clock(config.hifzAt)) · عند وجود خطة حفظ", \.hifz)
                 if config.hifz { time("الوقت", \.hifzAt) }
@@ -57,10 +57,10 @@ struct NotificationCenterView: View {
             Section {
                 toggle("الهدوء الليلي", "\(clock(config.quietFrom)) – \(clock(config.quietTo)) · لا يمنع تنبيهات الصلاة", \.quiet)
                 if config.quiet { time("من", \.quietFrom); time("إلى", \.quietTo) }
-                minutes("زر «أجّل» في الإشعار", [5, 10, 15, 30], \.snooze)
+                minutes("زر «أجل» في الإشعار", [5, 10, 15, 30], \.snooze)
             } header: { Text("الهدوء الليلي والتأجيل") }
             Section("المجدولة القادمة") {
-                if upcoming.isEmpty { Text("فعّل تنبيها لتظهر مواعيده هنا.").foregroundStyle(.secondary) }
+                if upcoming.isEmpty { Text("فعل تنبيها لتظهر مواعيده هنا.").foregroundStyle(.secondary) }
                 ForEach(upcoming.prefix(15), id: \.id) { a in
                     HStack { Text(a.title); Spacer(); Text(a.date, format: .dateTime.weekday(.abbreviated).hour().minute()).foregroundStyle(.secondary) }
                 }
@@ -72,7 +72,7 @@ struct NotificationCenterView: View {
                 }
             }
             Section {
-                Text("تُجدول التنبيهات على جهازك ولا تحتاج بقاء التطبيق مفتوحا. يسمح iOS بأربعة وستين تنبيها مجدولا، فيُجدول التطبيق أقربها ويجدد الجدولة كلما فتحته.")
+                Text("تجدول التنبيهات على جهازك ولا تحتاج بقاء التطبيق مفتوحا. يسمح iOS بأربعة وستين تنبيها مجدولا، فيجدول التطبيق أقربها ويجدد الجدولة كلما فتحته.")
                     .font(.ui(.footnote)).foregroundStyle(.secondary)
             }
         }
@@ -121,7 +121,7 @@ struct NotificationCenterView: View {
             )) {
                 VStack(alignment: .leading) {
                     Text("كل الصلوات الخمس")
-                    Text("الشروق ليس صلاة فلا يُرسل له تنبيه").font(.ui(.caption)).foregroundStyle(.secondary)
+                    Text("الشروق ليس صلاة فلا يرسل له تنبيه").font(.ui(.caption)).foregroundStyle(.secondary)
                 }
             }
             ForEach(NotifyConfig.fivePrayers) { p in
@@ -146,7 +146,7 @@ struct NotificationCenterView: View {
             }
             NavigationLink("طريقة حساب المواقيت والتعديل اليدوي") { PrayerCalcView() }
         } header: { Text("الصلوات") } footer: {
-            Text("يستخدم التنبيه صوت الإشعار في جهازك. لا يشغّل iOS أذانا كاملا من الإشعار.")
+            Text("يستخدم التنبيه صوت الإشعار في جهازك. لا يشغل iOS أذانا كاملا من الإشعار.")
         }
     }
 
