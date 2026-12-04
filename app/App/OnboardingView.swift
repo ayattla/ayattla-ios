@@ -120,6 +120,8 @@ struct OnboardingView: View {
 
     // MARK: Welcome
 
+    @Environment(\.horizontalSizeClass) private var hSize
+
     private var hello: some View {
         GeometryReader { geo in
             VStack(spacing: 0) {
@@ -150,6 +152,8 @@ struct OnboardingView: View {
                     .frame(maxWidth: 520).frame(maxWidth: .infinity)
                 }
                 .scrollBounceBehavior(.basedOnSize)
+                // iPad: the text keeps its own height so the buttons sit right under it, not at the far bottom.
+                .fixedSize(horizontal: false, vertical: hSize == .regular)
 
                 VStack(spacing: 6) {
                     Button { next() } label: {
@@ -162,6 +166,8 @@ struct OnboardingView: View {
                     Text("مجاني بالكامل · بلا إعلانات · بلا تسجيل").font(.ui(.caption)).foregroundStyle(Brand.muted)
                 }
                 .padding(.horizontal, 28).frame(maxWidth: 520).padding(.bottom, Brand.Space.s)
+                .padding(.top, hSize == .regular ? Brand.Space.xl : 0)
+                if hSize == .regular { Spacer(minLength: 0) }
             }
             .ignoresSafeArea(edges: .top)
         }
