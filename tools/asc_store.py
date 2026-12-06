@@ -9,7 +9,8 @@ import functools, glob, hashlib, json, os, sys, time, urllib.error, urllib.reque
 import jwt
 
 API = "https://api.appstoreconnect.apple.com"
-M = json.load(open("store/metadata.json"))
+STORE = os.environ.get("STORE_DIR", "store")
+M = json.load(open(f"{STORE}/metadata.json"))
 LOC = M.get("locale", "ar-SA")
 report = []
 
@@ -198,7 +199,7 @@ def upload_set(lid, display, files):
 def screenshots():
     lid = version_loc()
     for prefix, display in (("iphone", "APP_IPHONE_67"), ("ipad", "APP_IPAD_PRO_3GEN_129")):
-        files = sorted(glob.glob(f"store/screens/{prefix}-*.png"))[:10]
+        files = sorted(glob.glob(f"{STORE}/screens/{prefix}-*.png"))[:10]
         if files:
             upload_set(lid, display, files)
 
@@ -238,7 +239,16 @@ def nochina():
     raise ApiError("CHN not found")
 
 
+def status():
+    for v in call("GET", f"/v1/apps/{APP}/appStoreVersions?filter[platform]=IOS&limit=5")["data"]:
+        a = v["attributes"]; print("VERSION", a["versionString"], a["appStoreState"])
+    for b in call("GET", f"/v1/builds?filter[app]={APP}&sort=-uploadedDate&limit=3")["data"]:
+        a = b["attributes"]; print("BUILD", a["version"], a["processingState"], a["uploadedDate"][:16])
+
+
 only = sys.argv[1:]
+if only == ["status"]:
+    status(); sys.exit(0)
 for fn in (categories, info_loc, ver_loc, version, rights, age, price, availability, screenshots, review, nochina):
     if not only or fn.__name__ in only:
         fn()
