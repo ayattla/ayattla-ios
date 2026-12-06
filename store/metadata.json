@@ -44,5 +44,7 @@
   "phone": "+966510343410",
   "email": "Foox510@gmail.com",
   "notes": "No account or login is needed. All features work without sign-in."
- }
+ },
+ "whatsNew": "تحسينات في التصميم:\n• عناوين أقسام أوضح وألوان لكل فصل في الرئيسية\n• شاشة ترحيب أنظف\n• نصوص الواجهة بدون تشكيل لقراءة أسهل\n• إصلاحات وتحسينات",
+ "nextVersion": "1.1"
 }
