@@ -44,12 +44,9 @@ Group {
                 Button {
                     locate()
                 } label: {
-                    Label("حدد موقعي وابحث", systemImage: "location.fill")
-                        .font(.ui(.headline)).foregroundStyle(.white)
-                        .frame(maxWidth: .infinity, minHeight: 50)
-                        .background(Brand.primary, in: Capsule())
+                    Label("حدد موقعي وابحث", systemImage: "location.fill").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.brandPrimary)
                 .disabled(phase == .searching)
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets(top: 12, leading: 0, bottom: 0, trailing: 0))

@@ -94,10 +94,10 @@ struct HifzPlanView: View {
             Picker("الحفظ اليومي", selection: $daily) {
                 ForEach([1, 3, 5, 10], id: \.self) { Text("\(Num.int($0)) آيات").tag($0) }
             }
-            Button("ابدأ الخطة") {
+            Button {
                 stored = HifzPlan(forward: forward, daily: daily, nextSurah: forward ? 1 : 114).encoded()
-            }
-            .font(.ui(.headline)).frame(maxWidth: .infinity, minHeight: Brand.minTap)
+            } label: { Text("ابدأ الخطة").frame(maxWidth: .infinity) }
+            .buttonStyle(.brandPrimary).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
         }
     }
 

@@ -113,7 +113,7 @@ final class Journey {
     }
 
     static func goalLabel(_ n: Int) -> String {
-        switch n { case 1: "صفحة"; case 2: "صفحتان"; case 20: "جزء"; case 3...10: "\(n) صفحات"; default: "\(n) صفحة" }
+        switch n { case 1: "صفحة"; case 2: "صفحتان"; case 20: "جزء"; case 3...10: "\(Num.int(n)) صفحات"; default: "\(Num.int(n)) صفحة" }
     }
     static func streakLabel(_ n: Int) -> String {
         switch n { case 1: "يوم واحد"; case 2: "يومان متتاليان"; case 3...10: "\(n) أيام متتالية"; default: "\(n) يوما متتاليا" }
