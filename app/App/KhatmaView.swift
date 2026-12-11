@@ -92,13 +92,12 @@ Group {
                 Text("نحو \(Num.decimal(p.pagesPerDay)) صفحة يوميا، من صفحة \(Num.int(startPage)) إلى \(Num.int(KhatmaPlan.pages)).")
             }
             Section {
-                Button(initial == nil ? "ابدأ الخطة" : "حفظ") {
+                Button {
                     var p = KhatmaPlan(days: days, startPage: startPage, startDate: start)
                     if let i = initial, i.days == days, i.startPage == startPage { p.completedDays = i.completedDays }
                     done(p)
-                }
-                .font(.ui(.headline))
-                .frame(maxWidth: .infinity, minHeight: Brand.minTap)
+                } label: { Text(initial == nil ? "ابدأ الخطة" : "حفظ").frame(maxWidth: .infinity) }
+                .buttonStyle(.brandPrimary).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
             }
         
 }.listRowBackground(Brand.surface)

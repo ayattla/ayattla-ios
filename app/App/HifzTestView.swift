@@ -39,8 +39,8 @@ Group {
                 Stepper("إلى آية \(Num.int(to))", value: $to, in: from...ayahCount)
                 Picker("نسبة الإخفاء", selection: $level) { ForEach(Level.allCases) { Text($0.title).tag($0) } }
                     .pickerStyle(.segmented)
-                Button(started ? "اختبار جديد" : "ابدأ الاختبار") { start() }
-                    .font(.ui(.headline)).frame(maxWidth: .infinity, minHeight: Brand.minTap)
+                Button { start() } label: { Text(started ? "اختبار جديد" : "ابدأ الاختبار").frame(maxWidth: .infinity) }
+                    .buttonStyle(.brandPrimary).padding(.top, 4)
             }
             if started {
                 Section {
