@@ -63,6 +63,7 @@ INFO = next((i for i in infos if i["attributes"].get("appStoreState") != "READY_
 vers = call("GET", f"/v1/apps/{APP}/appStoreVersions?filter[platform]=IOS")["data"]
 VER = next((v for v in vers if v["attributes"]["appStoreState"] in
            ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED")), {"id": None})["id"]
+print("versions", [(v["attributes"]["versionString"], v["attributes"]["appStoreState"]) for v in vers])
 # No editable version yet (the last one is live): open the next one, still a draft, never submitted.
 if VER is None and M.get("version") and all(v["attributes"]["versionString"] != M["version"] for v in vers):
     VER = call("POST", "/v1/appStoreVersions", {"data": {"type": "appStoreVersions",
