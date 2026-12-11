@@ -126,6 +126,7 @@ Group {
             }
         }
         .brandScreen()
+        .readableList()
         .navigationTitle("الأحاديث")
         .searchable(text: $query, prompt: "ابحث في الأحاديث")
         .onSubmit(of: .search) { Task { await load(more: false) } }
