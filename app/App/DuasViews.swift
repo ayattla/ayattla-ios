@@ -38,6 +38,7 @@ Group {
             }
         }
         .brandScreen()
+        .readableList()
         .navigationTitle("الأدعية")
     }
 

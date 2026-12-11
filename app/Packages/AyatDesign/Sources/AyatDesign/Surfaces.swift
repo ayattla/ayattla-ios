@@ -31,6 +31,21 @@ public extension Brand {
     static let readableWidth: CGFloat = 860
 }
 
+/// iPad and landscape: a list keeps a readable column in the middle instead of stretching edge to edge.
+public struct ReadableList: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var hSize
+    public init() {}
+    public func body(content: Content) -> some View {
+        GeometryReader { g in
+            content.contentMargins(.horizontal, hSize == .regular ? max(0, (g.size.width - Brand.readableWidth) / 2) : 0, for: .scrollContent)
+        }
+    }
+}
+
+public extension View {
+    func readableList() -> some View { modifier(ReadableList()) }
+}
+
 /// Eight-pointed star lattice (the site's --star ornament). Used sparingly: on emerald Quran panels.
 public struct IslamicPattern: View {
     var cell: CGFloat
