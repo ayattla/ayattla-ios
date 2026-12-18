@@ -142,6 +142,7 @@ Group {
         .labeledContentStyle(AdaptiveLabeledContentStyle())
         .tint(Brand.primary)
         .brandScreen()
+        .readableList()
         .navigationTitle("الإعدادات")
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: notifyAzkar) { _, _ in Task { await Reminders.reschedule() } }
@@ -261,6 +262,7 @@ Group {
 }.listRowBackground(Brand.surface)
 }
         .brandScreen()
+        .readableList()
         .navigationTitle("القارئ المفضل")
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $query, prompt: "ابحث عن قارئ")
@@ -307,6 +309,7 @@ Group {
 }.listRowBackground(Brand.surface)
 }
         .brandScreen()
+        .readableList()
         .navigationTitle("مصادر المحتوى والتراخيص")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -333,6 +336,7 @@ Group {
 }.listRowBackground(Brand.surface)
 }
         .brandScreen()
+        .readableList()
         .navigationTitle("الخصوصية")
         .navigationBarTitleDisplayMode(.inline)
     }

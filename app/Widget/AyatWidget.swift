@@ -116,6 +116,7 @@ struct AyatWidgetBundle: WidgetBundle {
     var body: some Widget {
         DailyAyahWidget()
         NextStepWidget()
+        PrayerTimesWidget()
         DuaWidget()
         TasbihWidget()
         ListeningLiveActivity()
