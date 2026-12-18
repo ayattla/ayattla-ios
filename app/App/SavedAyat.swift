@@ -74,6 +74,7 @@ struct SavedAyatList: View {
                     }
                 }
                 .brandScreen()
+                .readableList()
             }
             .sheet(item: $editing) { p in
                 NoteEditor(position: p, entry: notes[FavoriteNotes.id(p)] ?? .init(), tags: tags) { e in
@@ -138,6 +139,7 @@ private struct NoteEditor: View {
                 } header: { Text("التصنيف") }
             }
             .brandScreen()
+            .readableList()
             .navigationTitle(QuranText.reference(position))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

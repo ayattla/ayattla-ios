@@ -52,6 +52,7 @@ Group {
             }
         }
         .brandScreen()
+        .readableList()
         .navigationTitle("القرآن")
         .searchable(text: $query, prompt: "ابحث في السور والآيات")
         .toolbar {

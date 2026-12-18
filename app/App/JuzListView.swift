@@ -30,6 +30,7 @@ struct JuzListView: View {
         }
         .overlay { if starts.isEmpty { EmptyState("الأجزاء غير متاحة", symbol: "list.number") } }
         .brandScreen()
+        .readableList()
         .navigationTitle("الأجزاء")
         .navigationBarTitleDisplayMode(.inline)
     }

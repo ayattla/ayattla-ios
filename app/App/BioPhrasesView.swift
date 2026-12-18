@@ -66,6 +66,7 @@ struct BioPhrasesView: View {
             }.listRowBackground(Brand.surface)
         }
         .brandScreen()
+        .readableList()
         .navigationTitle("عبارات للبايو")
     }
 

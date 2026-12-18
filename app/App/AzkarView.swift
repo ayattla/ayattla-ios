@@ -131,6 +131,7 @@ Group {
             }
         }
         .brandScreen()
+        .readableList()
         .navigationTitle(title)
         .searchable(text: $query, prompt: "ابحث في الأبواب")
     }
@@ -199,6 +200,7 @@ struct AzkarSession: View {
         .padding(.bottom, 12)
         .background(Brand.background)
         .brandScreen()
+        .readableList()
         .navigationTitle(category.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

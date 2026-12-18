@@ -124,6 +124,7 @@ Group {
             }
         }
         .brandScreen()
+        .readableList()
         .navigationTitle("الإذاعات")
         .searchable(text: $query, prompt: "ابحث في الإذاعات")
         .task {

@@ -65,6 +65,7 @@ Group {
 }.listRowBackground(Brand.surface)
 }
         .brandScreen()
+        .readableList()
         .navigationTitle("التاريخ الهجري")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -114,6 +115,7 @@ Group {
 }
         }
         .brandScreen()
+        .readableList()
         .navigationTitle("المناسبات")
         .navigationBarTitleDisplayMode(.inline)
     }
