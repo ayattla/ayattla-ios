@@ -29,6 +29,7 @@ struct AyatTutlaApp: App {
         .onChange(of: phase) { _, p in
             if p == .active {
                 QF.purgeOld()
+                ReviewPrompt.appBecameActive()
                 Task { @MainActor in
                     try? await Task.sleep(nanoseconds: 8_000_000_000)
                     OfflinePrep.shared.maybeAuto()

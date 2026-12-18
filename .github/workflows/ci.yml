@@ -261,7 +261,7 @@ jobs:
           }
           run home 10
           run tajweed-baqara 25 -screen tajweed -surah 2
-          run khatma 14 -screen khatma
+          run khatma 25 -screen khatma
           run notifications 14 -screen notifications
           run azkar 14 -screen azkar
           run studio 10 -screen studio
